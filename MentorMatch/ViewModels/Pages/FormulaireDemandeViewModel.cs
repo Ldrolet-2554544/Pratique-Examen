@@ -61,15 +61,20 @@ namespace MentorMatch.ViewModels.Pages
 
         public bool Enregistrer()
         {
-            // TODO: Valider les données du formulaire
+            DemandeViewModel demande = DemandeEdit;
 
             if (DemandeEdit.Id == 0)
             {
-                // TODO: Ajout d'une nouvelle demande
+                _demandeDataProvider.AjouterDemande(new DemandeMentorat(demande.Titre, demande.Description,
+                    demande.NumeroEtudiant, demande.Domaine, demande.DateFin));
             }
             else
             {
-                // TODO: Modification d'une demande existante
+                _demandeDataProvider.ModifierDemande(new DemandeMentorat(demande.Titre, demande.Description,
+                    demande.NumeroEtudiant, demande.Domaine, demande.DateFin)
+                {
+                    Id = demande.Id
+                });
             }
 
             return true;

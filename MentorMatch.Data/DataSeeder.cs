@@ -171,14 +171,75 @@ namespace MentorMatch.Data
                 // ========================================
 
                 // TODO: Une demande terminée sans mentor
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction aux applications web",
+                    Description = "Je veux apprendre les bases des apps web avant le début du cours.",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.InterfacesWeb,
+                    DateFin = dateAujourdhui.AddDays(-12),
+                    EtudiantMentorId = null
+                },
+
                 // TODO: Ajouter une demande terminée avec mentor (ex.: complétée par Marc)
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction à python",
+                    Description = "Je veux apprendre les bases de python",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.OrienteeObjet,
+                    DateFin = dateAujourdhui.AddDays(-3),
+                    EtudiantMentorId = 2
+                },
 
                 // ========================================
                 // DEMANDES EN COURS (actives avec mentor assigné)
                 // ========================================
 
                 // TODO: Créer 2 demandes en cours avec le même mentor assigné (ex.: assignées à Sophie)
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction au web",
+                    Description = "Je veux apprendre les bases de python",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.OrienteeObjet,
+                    DateFin = dateAujourdhui.AddDays(4),
+                    EtudiantMentorId = 1
+                },
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction au web",
+                    Description = "Je veux apprendre les bases de python",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.OrienteeObjet,
+                    DateFin = dateAujourdhui.AddDays(4),
+                    EtudiantMentorId = 1
+                },
+
                 // TODO: Créer 2 autres demandes en cours avec différents mentor assignés
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction au web",
+                    Description = "Je veux apprendre les bases de python",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.OrienteeObjet,
+                    DateFin = dateAujourdhui.AddDays(4),
+                    EtudiantMentorId = 5
+                },
+                new DemandeMentorat
+                {
+                    Titre = "Introduction au web",
+                    Description = "Je veux apprendre les bases de python",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.OrienteeObjet,
+                    DateFin = dateAujourdhui.AddDays(4),
+                    EtudiantMentorId = 1
+                },
 
 
             };

@@ -28,11 +28,11 @@
                     Header="Numéro d'étudiant"
                     MaxLength="7"
                     PlaceholderText="Ex. : 1234567"
-                    Text="{x:Bind ViewModel.DemandeEdit.NumeroEtudiant, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    Text="{x:Bind ViewModel.DemandeEdit.NumeroEtudiant, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                 <ItemsView
                     AutomationProperties.Name="Erreurs du numéro d'étudiant"
                     Foreground="{StaticResource CouleurErreurBrush}"
-                    ItemsSource="">
+                    ItemsSource="{x:Bind ViewModel.DemandeEdit.GetErrors('NumeroEtudiant'), Mode=OneWay}">
                     <ItemsView.Resources>
                         <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
                     </ItemsView.Resources>

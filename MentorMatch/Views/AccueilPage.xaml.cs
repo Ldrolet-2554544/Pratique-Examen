@@ -22,6 +22,7 @@ namespace MentorMatch.Views
             _context = new MentorMatchDbContext();
             ViewModel = new AccueilViewModel(new MentorDataProvider(_context), new DemandeDataProvider(_context));
 
+
             InitializeComponent();
         }
 
@@ -41,13 +42,13 @@ namespace MentorMatch.Views
         private void btnAfficherMentors_Click(object sender, RoutedEventArgs e)
         {
             // TODO: Naviguer vers la page d'affichage des mentors
-            throw new NotImplementedException();
+            Frame.Navigate(typeof(AssignerMentorPage));
         }
 
         private void btnGererDemandes_Click(object sender, RoutedEventArgs e)
         {
             // TODO: Naviguer vers la page de gestion des demandes
-            throw new NotImplementedException();
+            Frame.Navigate(typeof(GestionDemandesPage));
         }
     }
 }

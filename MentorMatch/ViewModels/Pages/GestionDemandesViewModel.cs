@@ -13,6 +13,7 @@ namespace MentorMatch.ViewModels.Pages
         public ObservableCollection<DemandeViewModel> Demandes { get; } = new ObservableCollection<DemandeViewModel>();
 
         private DemandeViewModel? _demandeSelectionnee;
+
         public DemandeViewModel? DemandeSelectionnee
         {
             get => _demandeSelectionnee;

@@ -2,6 +2,9 @@
 using MentorMatch.Data.Models.TypesEnum;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
 using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MentorMatch.ViewModels
 {
@@ -12,10 +15,16 @@ namespace MentorMatch.ViewModels
         public DemandeViewModel(DemandeMentorat demande)
         {
             _demande = demande;
+            _errors.Add(nameof(Donateur), new ObservableCollection<ValidationResult>());
+
+            _errors.Add(nameof(Contenu), new ObservableCollection<ValidationResult>());
+
+            _errors.Add(nameof(Quantite), new ObservableCollection<ValidationResult>());
         }
 
         public int Id => _demande.Id;
 
+        [Required(ErrorMessage = "Le titre est requis")]
         public string Titre
         {
             get => _demande.Titre;
@@ -28,7 +37,7 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
-
+        [Required(ErrorMessage = "La description est requise")]
         public string Description
         {
             get => _demande.Description;
@@ -41,7 +50,7 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
-
+        [Required(ErrorMessage = "Le numéro d'étudiant est requis")]
         public string NumeroEtudiant
         {
             get => _demande.NumeroEtudiant;
@@ -54,7 +63,7 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
-
+        [Required(ErrorMessage = "Le domaine est requis")]
         public DomaineCompetence Domaine
         {
             get => _demande.Domaine;
@@ -67,7 +76,7 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
-
+        [Required(ErrorMessage = "La date de fin est requise")]
         public DateOnly DateFin
         {
             get => _demande.DateFin;
@@ -169,5 +178,11 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
+        public IEnumerable GetErrors(string propertyName)
+        {
+            return base.GetErrors(propertyName);
+        }
+
     }
+
 }
