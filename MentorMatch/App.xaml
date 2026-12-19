@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application
+    x:Class="MentorMatch.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:MentorMatch"
+    RequestedTheme="Light">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <!--  Other merged dictionaries here  -->
+            </ResourceDictionary.MergedDictionaries>
+            <!--
+                Thème clair imposé (RequestedTheme) : les couleurs de l'application ont été choisies
+                pour un contraste d'au moins 4,5:1 sur un fond clair.
+            -->
+
+            <!--  Messages d'erreur de validation : contraste d'environ 5,1:1 sur le fond de la page  -->
+            <SolidColorBrush x:Key="CouleurErreurBrush" Color="#C42B1C" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="MentorMatch.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MentorMatch"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MentorMatch"
+    mc:Ignorable="d">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <!--  Chaque page affiche son propre titre (niveau 1) : l'en-tête de la NavigationView est masqué  -->
+    <NavigationView
+        x:Name="NavView"
+        AlwaysShowHeader="False"
+        BackRequested="NavView_BackRequested"
+        IsBackButtonVisible="Auto"
+        IsSettingsVisible="False"
+        PaneDisplayMode="Top"
+        SelectionChanged="NavView_SelectionChanged">
+
+        <!--  Items du menu  -->
+        <NavigationView.MenuItems>
+            <NavigationViewItem
+                Content="Accueil"
+                IsSelected="True"
+                Tag="MentorMatch.Views.AccueilPage">
+                <NavigationViewItem.Icon>
+                    <SymbolIcon Symbol="Home" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItem Content="Demandes" Tag="MentorMatch.Views.GestionDemandesPage">
+                <NavigationViewItem.Icon>
+                    <SymbolIcon Symbol="List" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItem Content="Mentors" Tag="MentorMatch.Views.AffichageMentorsPage">
+                <NavigationViewItem.Icon>
+                    <SymbolIcon Symbol="People" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+        </NavigationView.MenuItems>
+
+        <Frame
+            x:Name="ContentFrame"
+            Navigated="ContentFrame_Navigated"
+            NavigationFailed="ContentFrame_NavigationFailed" />
+
+    </NavigationView>
+</Window>

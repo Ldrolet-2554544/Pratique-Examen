@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="MentorMatch.Views.GestionDemandesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MentorMatch.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:MentorMatch.ViewModels"
+    mc:Ignorable="d">
+
+    <!--  16 : entre le bord de la page et son contenu ; 12 : entre les zones  -->
+    <Grid Padding="16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  En-tête  -->
+        <StackPanel Grid.Row="0" Spacing="12">
+            <TextBlock
+                AutomationProperties.HeadingLevel="Level1"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="Demandes de mentorat" />
+            <TextBlock
+                FontSize="14"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Sélectionnez une demande pour la modifier, la supprimer ou gérer son mentor." />
+        </StackPanel>
+
+        <!--  Actions : 8 entre les boutons  -->
+        <StackPanel
+            Grid.Row="1"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button
+                Click="btnAjouter_Click"
+                Content="Ajouter une demande"
+                Style="{StaticResource AccentButtonStyle}" />
+            <Button
+                Click="btnModifier_Click"
+                Content="Modifier"
+                IsEnabled="{x:Bind ViewModel.PeutModifier, Mode=OneWay}"
+                ToolTipService.ToolTip="Une demande assignée à un mentor ne peut pas être modifiée." />
+            <Button
+                Click="btnSupprimer_Click"
+                Content="Supprimer"
+                IsEnabled="{x:Bind ViewModel.EstDemandeSelectionnee, Mode=OneWay}" />
+            <Button
+                Click="btnAssignerOuRetirerMentor_Click"
+                Content="{x:Bind ViewModel.TexteBoutonMentor, Mode=OneWay}"
+                IsEnabled="{x:Bind ViewModel.PeutGererMentor, Mode=OneWay}"
+                ToolTipService.ToolTip="Seules les demandes actives peuvent recevoir ou perdre un mentor." />
+        </StackPanel>
+
+        <!--  Liste des demandes  -->
+        <GridView
+            Grid.Row="2"
+            AutomationProperties.Name="Liste des demandes de mentorat"
+            ItemsSource="{x:Bind ViewModel.Demandes, Mode=OneWay}"
+            SelectedItem="{x:Bind ViewModel.DemandeSelectionnee, Mode=TwoWay}"
+            SelectionMode="Single">
+
+            <GridView.ItemContainerStyle>
+                <Style TargetType="GridViewItem">
+                    <!--  12 entre les cartes  -->
+                    <Setter Property="Margin" Value="0,0,12,12" />
+                </Style>
+            </GridView.ItemContainerStyle>
+
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="vm:DemandeViewModel">
+                    <Border
+                        Width="340"
+                        Height="250"
+                        Padding="16"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8">
+                        <Grid RowSpacing="12">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!--  Titre, domaine et statut  -->
+                            <StackPanel Grid.Row="0">
+                                <TextBlock
+                                    FontSize="20"
+                                    FontWeight="SemiBold"
+                                    Text="{x:Bind Titre}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    FontSize="14"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind Domaine}" />
+                                <TextBlock
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Foreground="{x:Bind CouleurStatut}"
+                                    Text="{x:Bind Statut}" />
+                            </StackPanel>
+
+                            <!--  Description  -->
+                            <TextBlock
+                                Grid.Row="1"
+                                FontSize="14"
+                                Text="{x:Bind Description}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="Wrap" />
+
+                            <!--  Date de fin et mentor  -->
+                            <StackPanel Grid.Row="2">
+                                <TextBlock FontSize="14">
+                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Fin :" />
+                                    <Run Text="{x:Bind DateFinFormatee}" />
+                                </TextBlock>
+                                <TextBlock FontSize="14">
+                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Mentor :" />
+                                    <Run Text="{x:Bind NomCompletMentor}" />
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
+    </Grid>
+</Page>

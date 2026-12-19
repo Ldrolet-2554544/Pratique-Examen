@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="MentorMatch.Views.FormulaireDemandePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MentorMatch.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <!--  16 : entre le bord de la page et son contenu ; 12 : entre les zones (champs)  -->
+        <StackPanel
+            MaxWidth="600"
+            Padding="16"
+            HorizontalAlignment="Left"
+            Spacing="12">
+
+            <TextBlock
+                AutomationProperties.HeadingLevel="Level1"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="{x:Bind ViewModel.TitrePage, Mode=OneWay}" />
+
+            <!--  Numéro d'étudiant  -->
+            <StackPanel>
+                <TextBox
+                    Header="Numéro d'étudiant"
+                    MaxLength="7"
+                    PlaceholderText="Ex. : 1234567"
+                    Text="{x:Bind ViewModel.DemandeEdit.NumeroEtudiant, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ItemsView
+                    AutomationProperties.Name="Erreurs du numéro d'étudiant"
+                    Foreground="{StaticResource CouleurErreurBrush}"
+                    ItemsSource="">
+                    <ItemsView.Resources>
+                        <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                    </ItemsView.Resources>
+                </ItemsView>
+            </StackPanel>
+
+            <!--  Titre de la demande  -->
+            <StackPanel>
+                <TextBox
+                    Header="Titre de la demande"
+                    MaxLength="100"
+                    PlaceholderText="Ex. : Aide avec MVVM"
+                    Text="{x:Bind ViewModel.DemandeEdit.Titre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ItemsView
+                    AutomationProperties.Name="Erreurs du titre"
+                    Foreground="{StaticResource CouleurErreurBrush}"
+                    ItemsSource="">
+                    <ItemsView.Resources>
+                        <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                    </ItemsView.Resources>
+                </ItemsView>
+            </StackPanel>
+
+            <!--  Description  -->
+            <StackPanel>
+                <TextBox
+                    Height="120"
+                    AcceptsReturn="True"
+                    Header="Description"
+                    PlaceholderText="Décrivez votre besoin en détail"
+                    Text="{x:Bind ViewModel.DemandeEdit.Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    TextWrapping="Wrap" />
+                <ItemsView
+                    AutomationProperties.Name="Erreurs de la description"
+                    Foreground="{StaticResource CouleurErreurBrush}"
+                    ItemsSource="">
+                    <ItemsView.Resources>
+                        <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                    </ItemsView.Resources>
+                </ItemsView>
+            </StackPanel>
+
+            <!--  Domaine et date de fin  -->
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <ComboBox
+                    Grid.Column="0"
+                    HorizontalAlignment="Stretch"
+                    Header="Domaine de compétence"
+                    ItemsSource="{x:Bind ViewModel.DomaineOptions}"
+                    SelectedItem="{x:Bind ViewModel.DemandeEdit.Domaine, Mode=TwoWay}" />
+
+                <CalendarDatePicker
+                    x:Name="calendarDateFin"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    DateChanged="calendarDateFin_DateChanged"
+                    Header="Date de fin" />
+            </Grid>
+
+            <!--  Boutons : 8 entre les boutons  -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button
+                    Click="btnEnregistrer_Click"
+                    Content="Enregistrer"
+                    Style="{StaticResource AccentButtonStyle}" />
+                <Button Click="btnAnnuler_Click" Content="Annuler" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

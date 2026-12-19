@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="MentorMatch.Views.AccueilPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:MentorMatch.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:MentorMatch.ViewModels"
+    mc:Ignorable="d">
+
+    <!--  16 : entre le bord de la page et son contenu ; 12 : entre les zones  -->
+    <Grid Padding="16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  En-tête  -->
+        <StackPanel Grid.Row="0" Spacing="12">
+            <TextBlock
+                AutomationProperties.HeadingLevel="Level1"
+                FontSize="28"
+                FontWeight="SemiBold"
+                Text="Tableau de bord" />
+            <TextBlock
+                FontSize="14"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Suivi des demandes de mentorat et des étudiants mentors" />
+        </StackPanel>
+
+        <!--  Statistiques  -->
+        <Grid Grid.Row="1" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  Carte 1 : Total des mentors  -->
+            <Border
+                Grid.Column="0"
+                Padding="16"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="14"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="Mentors" />
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="{x:Bind ViewModel.NombreTotalMentors, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+
+            <!--  Carte 2 : Demandes en cours (actives avec mentor)  -->
+            <Border
+                Grid.Column="1"
+                Padding="16"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="14"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="Mentorats en cours" />
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="{x:Bind ViewModel.NombreDemandesEnCours, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+
+            <!--  Carte 3 : Demandes en attente (actives sans mentor)  -->
+            <Border
+                Grid.Column="2"
+                Padding="16"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel>
+                    <TextBlock
+                        FontSize="14"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="Demandes en attente" />
+                    <TextBlock
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Text="{x:Bind ViewModel.NombreDemandesEnAttente, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!--  Boutons de navigation : 8 entre les boutons  -->
+        <StackPanel
+            Grid.Row="2"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button Click="btnGererDemandes_Click" Content="Gérer les demandes" />
+            <Button Click="btnAfficherMentors_Click" Content="Afficher les mentors" />
+        </StackPanel>
+
+        <!--  Aperçu des demandes  -->
+        <Grid Grid.Row="3" RowSpacing="12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                Grid.Row="0"
+                AutomationProperties.HeadingLevel="Level2"
+                FontSize="20"
+                FontWeight="SemiBold"
+                Text="Aperçu des demandes" />
+
+            <Border
+                Grid.Row="1"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <ListView
+                    AutomationProperties.Name="Aperçu des demandes"
+                    ItemsSource="{x:Bind ViewModel.Demandes, Mode=OneWay}"
+                    SelectionMode="None">
+
+                    <!--  En-têtes des colonnes  -->
+                    <ListView.Header>
+                        <Grid
+                            Padding="16,12"
+                            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                            BorderThickness="0,0,0,1"
+                            ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="1.5*" />
+                                <ColumnDefinition Width="1.5*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                Grid.Column="0"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Text="Titre" />
+                            <TextBlock
+                                Grid.Column="1"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Text="Domaine" />
+                            <TextBlock
+                                Grid.Column="2"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Text="Mentor assigné" />
+                            <TextBlock
+                                Grid.Column="3"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Text="Statut" />
+                        </Grid>
+                    </ListView.Header>
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DemandeViewModel">
+                            <Grid Padding="0,8" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="1.5*" />
+                                    <ColumnDefinition Width="1.5*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="{x:Bind Titre}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="{x:Bind Domaine}" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Text="{x:Bind NomCompletMentor}" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Foreground="{x:Bind CouleurStatut}"
+                                    Text="{x:Bind Statut}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

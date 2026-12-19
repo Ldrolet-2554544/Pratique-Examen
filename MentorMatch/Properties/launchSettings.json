@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MentorMatch (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MentorMatch (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

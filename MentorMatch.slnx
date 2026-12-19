@@ -1,0 +1,18 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Éléments de solution/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="MentorMatch.Data/MentorMatch.Data.csproj" Id="59efca2f-fd6f-4234-b86b-e98c992d695f" />
+  <Project Path="MentorMatch.Tests/MentorMatch.Tests.csproj" Id="2577d0df-3670-44b1-a0b2-e112dfaabf42" />
+  <Project Path="MentorMatch/MentorMatch.csproj" Id="7de47fef-baea-4e02-b4b9-be252021eee3">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+    <Deploy />
+  </Project>
+</Solution>
