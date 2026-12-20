@@ -49,6 +49,12 @@ namespace MentorMatch.Data
                 .HasForeignKey(d => d.EtudiantMentorId)
                 .OnDelete(DeleteBehavior.SetNull);
 
+            modelBuilder.Entity<Evaluation>()
+                .HasOne(e => e.DemandeMentorat)
+                .WithMany(d => d.Evaluations)
+                .HasForeignKey(e => e.DemandeMentoratId)
+                .OnDelete(DeleteBehavior.Cascade);
+
         }
     }
 }

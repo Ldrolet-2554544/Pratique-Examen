@@ -44,6 +44,22 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
+        public string Courriel => $"{_mentor.Prenom}.{_mentor.Nom}@cegepoutaouais.qc.ca".ToLower();
+
+        public string StatutDisponibilite
+        {
+            get
+            {
+                if (NombreDemandesActives >= 2)
+                {
+                    return "Complet (2/2)";
+                }
+                else
+                {
+                    return $"Disponible ({NombreDemandesActives}/2)";
+                }
+            }
+        }
 
         public DomaineCompetence CompetencePrincipale
         {
@@ -101,16 +117,5 @@ namespace MentorMatch.ViewModels
 
         // TODO: Créer la propriété calculée Courriel (format : prenom.nom@cegepoutaouais.qc.ca)
 
-        public string StatutDisponibilite
-        {
-            get
-            {
-                // TODO: Selon NombreDemandesActives
-                //  0 => Afficher Disponible (0/2)
-                //  1 => Afficher Disponible (1/2)
-                //  2 ou plus => Afficher Complet (2/2)
-                return "";
-            }
-        }
     }
 }

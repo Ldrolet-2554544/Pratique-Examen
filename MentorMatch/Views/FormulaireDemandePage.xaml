@@ -49,7 +49,7 @@
                 <ItemsView
                     AutomationProperties.Name="Erreurs du titre"
                     Foreground="{StaticResource CouleurErreurBrush}"
-                    ItemsSource="">
+                    ItemsSource="{x:Bind ViewModel.DemandeEdit.GetErrors('Titre'), Mode=OneWay}">
                     <ItemsView.Resources>
                         <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
                     </ItemsView.Resources>
@@ -68,7 +68,7 @@
                 <ItemsView
                     AutomationProperties.Name="Erreurs de la description"
                     Foreground="{StaticResource CouleurErreurBrush}"
-                    ItemsSource="">
+                    ItemsSource="{x:Bind ViewModel.DemandeEdit.GetErrors('Description'), Mode=OneWay}">
                     <ItemsView.Resources>
                         <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
                     </ItemsView.Resources>

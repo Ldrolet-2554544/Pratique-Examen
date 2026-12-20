@@ -58,18 +58,28 @@ namespace MentorMatch.ViewModels.Pages
             _demandeDataProvider = demandeDataProvider;
             _demandeEdit = new DemandeViewModel(new DemandeMentorat());
         }
-
+        /// <summary>
+        /// Enregistre la demande. Si c'est une nouvelle demande, elle est ajoutée à la base de données. Sinon, la demande existante est modifiée.
+        /// </summary>
+        /// <returns> Vrai si l'enregistrement a réussi, faux sinon</returns>
         public bool Enregistrer()
         {
             DemandeViewModel demande = DemandeEdit;
+
+            if (!demande.ValiderTout())
+            {
+                return false;
+            }
 
             if (DemandeEdit.Id == 0)
             {
                 _demandeDataProvider.AjouterDemande(new DemandeMentorat(demande.Titre, demande.Description,
                     demande.NumeroEtudiant, demande.Domaine, demande.DateFin));
+
             }
             else
             {
+
                 _demandeDataProvider.ModifierDemande(new DemandeMentorat(demande.Titre, demande.Description,
                     demande.NumeroEtudiant, demande.Domaine, demande.DateFin)
                 {

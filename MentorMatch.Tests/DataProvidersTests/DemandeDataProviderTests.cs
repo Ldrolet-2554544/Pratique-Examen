@@ -43,10 +43,85 @@ namespace MentorMatch.Tests.DataProvidersTests
                 CompetencePrincipale = DomaineCompetence.AppWindows
             };
         }
+        [Fact]
+        public void AssignerMentor_AssigneLeMentorALaDemande()
+        {
+            // Arrange
+            DemandeDataProvider dataProvider = CreerDataProvider(out MentorMatchDbContext context);
+            EtudiantMentor mentor = CreerMentor();
+            DemandeMentorat demande = new DemandeMentorat("Aide MVVM", "Je ne comprends pas les liaisons", "1234567",
+                DomaineCompetence.AppWindows);
+            context.EtudiantsMentors.Add(mentor);
+            context.DemandesMentorat.Add(demande);
+            context.SaveChanges();
+            context.ChangeTracker.Clear();
 
-        // TODO : Écrire les trois tests demandés
-        //  - AssignerMentor : vérifier qu'un mentor a bien été assigné à une demande
-        //  - GetDemandeParId : vérifier qu'une demande existante est bien retournée
-        //  - SupprimerDemande : vérifier que la demande est supprimée et que son mentor est conservé
+            // Act
+            dataProvider.AssignerMentor(demande.Id, mentor.Id);
+            context.ChangeTracker.Clear();
+
+            // Assert
+            DemandeMentorat? demandeEnBase = context.DemandesMentorat.Find(demande.Id);
+            Assert.NotNull(demandeEnBase);
+            Assert.Equal(mentor.Id, demandeEnBase.EtudiantMentorId);
+
+            context.Database.CloseConnection();
+            context.Dispose();
+        }
+
+        [Fact]
+        public void GetDemandeParId_RetourneLaDemandeExistante()
+        {
+            // Arrange
+            DemandeDataProvider dataProvider = CreerDataProvider(out MentorMatchDbContext context);
+            DateOnly dateFin = DateOnly.FromDateTime(DateTime.Now.AddDays(10));
+            DemandeMentorat demande = new DemandeMentorat("Aide SQL", "Les jointures", "7654321",
+                DomaineCompetence.BasesDeDonnees, dateFin);
+            context.DemandesMentorat.Add(demande);
+            context.SaveChanges();
+            context.ChangeTracker.Clear();
+
+            // Act
+            DemandeMentorat? resultat = dataProvider.GetDemandeParId(demande.Id);
+
+            // Assert
+            Assert.NotNull(resultat);
+            Assert.Equal(demande.Id, resultat.Id);
+            Assert.Equal("Aide SQL", resultat.Titre);
+            Assert.Equal("Les jointures", resultat.Description);
+            Assert.Equal("7654321", resultat.NumeroEtudiant);
+            Assert.Equal(DomaineCompetence.BasesDeDonnees, resultat.Domaine);
+            Assert.Equal(dateFin, resultat.DateFin);
+
+            context.Database.CloseConnection();
+            context.Dispose();
+        }
+
+        [Fact]
+        public void SupprimerDemande_SupprimeLaDemandeEtConserveLeMentor()
+        {
+            // Arrange
+            DemandeDataProvider dataProvider = CreerDataProvider(out MentorMatchDbContext context);
+            EtudiantMentor mentor = CreerMentor();
+            DemandeMentorat demande = new DemandeMentorat("Aide MVVM", "Je ne comprends pas les liaisons", "1234567",
+                DomaineCompetence.AppWindows);
+            demande.EtudiantMentor = mentor;   // la demande est liée au mentor
+            context.DemandesMentorat.Add(demande);
+            context.SaveChanges();
+            context.ChangeTracker.Clear();
+
+            // Act
+            dataProvider.SupprimerDemande(demande.Id);
+            context.ChangeTracker.Clear();
+
+            // Assert
+            Assert.Empty(context.DemandesMentorat.ToList());
+            EtudiantMentor mentorEnBase = Assert.Single(context.EtudiantsMentors.ToList());
+            Assert.Equal("Sophie", mentorEnBase.Prenom);
+            Assert.Equal("Tremblay", mentorEnBase.Nom);
+
+            context.Database.CloseConnection();
+            context.Dispose();
+        }
     }
 }

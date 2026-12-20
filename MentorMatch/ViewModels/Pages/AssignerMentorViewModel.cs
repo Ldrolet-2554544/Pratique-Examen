@@ -11,7 +11,7 @@ namespace MentorMatch.ViewModels.Pages
         private readonly IDemandeDataProvider _demandeDataProvider;
         private readonly IMentorDataProvider _mentorDataProvider;
 
-        public ObservableCollection<MentorViewModel> MentorsDisponibles { get; } = new ObservableCollection<MentorViewModel>();
+        public ObservableCollection<ViewModels.MentorViewModel> MentorsDisponibles { get; } = new ObservableCollection<ViewModels.MentorViewModel>();
 
         private DemandeViewModel? _demande;
 
@@ -31,8 +31,8 @@ namespace MentorMatch.ViewModels.Pages
             }
         }
 
-        private MentorViewModel? _mentorSelectionne;
-        public MentorViewModel? MentorSelectionne
+        private ViewModels.MentorViewModel? _mentorSelectionne;
+        public ViewModels.MentorViewModel? MentorSelectionne
         {
             get { return _mentorSelectionne; }
             set
@@ -70,7 +70,7 @@ namespace MentorMatch.ViewModels.Pages
 
             foreach (EtudiantMentor mentor in mentors)
             {
-                MentorsDisponibles.Add(new MentorViewModel(mentor));
+                MentorsDisponibles.Add(new ViewModels.MentorViewModel(mentor));
             }
 
             MentorSelectionne = null;

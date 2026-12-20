@@ -20,6 +20,7 @@ namespace MentorMatch.Data.Data
         {
             return _context.EtudiantsMentors
                 .Include(m => m.Demandes)
+                .OrderBy(m => m.Prenom)
                 .ToList();
         }
 
@@ -34,7 +35,11 @@ namespace MentorMatch.Data.Data
             DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
 
             // TODO: Retirer return new List<EtudiantMentor>(); et compléter selon la description de la méthode (voir l'interface)
-            return new List<EtudiantMentor>();
+
+            return _context.EtudiantsMentors
+                .Where(m => m.CompetencePrincipale == domaine)
+                .ToList();
+
         }
     }
 }

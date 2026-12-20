@@ -8,23 +8,26 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MentorMatch.ViewModels
 {
-    public class DemandeViewModel : BaseViewModel
+    public class DemandeViewModel : ValidableViewModel
     {
         private readonly DemandeMentorat _demande;
 
         public DemandeViewModel(DemandeMentorat demande)
         {
             _demande = demande;
-            _errors.Add(nameof(Donateur), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Titre), new ObservableCollection<ValidationResult>());
 
-            _errors.Add(nameof(Contenu), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Description), new ObservableCollection<ValidationResult>());
 
-            _errors.Add(nameof(Quantite), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(NumeroEtudiant), new ObservableCollection<ValidationResult>());
+
         }
 
         public int Id => _demande.Id;
 
         [Required(ErrorMessage = "Le titre est requis")]
+        [MinLength(5, ErrorMessage = "Le titre doit contenir au moins 5 caractères")]
+        [MaxLength(100, ErrorMessage = "Le titre ne peut pas dépasser 100 caractères")]
         public string Titre
         {
             get => _demande.Titre;
@@ -33,11 +36,14 @@ namespace MentorMatch.ViewModels
                 if (_demande.Titre != value)
                 {
                     _demande.Titre = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
         [Required(ErrorMessage = "La description est requise")]
+        [MinLength(10, ErrorMessage = "La description doit contenir au moins 10 caractères")]
+        [MaxLength(500, ErrorMessage = "La description ne peut pas dépasser 500 caractères")]
         public string Description
         {
             get => _demande.Description;
@@ -46,11 +52,13 @@ namespace MentorMatch.ViewModels
                 if (_demande.Description != value)
                 {
                     _demande.Description = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
         [Required(ErrorMessage = "Le numéro d'étudiant est requis")]
+        [RegularExpression(@"^\d{7}$", ErrorMessage = "Le numéro d'étudiant doit contenir exactement 7 chiffres")]
         public string NumeroEtudiant
         {
             get => _demande.NumeroEtudiant;
@@ -59,11 +67,11 @@ namespace MentorMatch.ViewModels
                 if (_demande.NumeroEtudiant != value)
                 {
                     _demande.NumeroEtudiant = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
-        [Required(ErrorMessage = "Le domaine est requis")]
         public DomaineCompetence Domaine
         {
             get => _demande.Domaine;
@@ -72,11 +80,11 @@ namespace MentorMatch.ViewModels
                 if (_demande.Domaine != value)
                 {
                     _demande.Domaine = value;
+                    Validate(value);
                     RaisePropertyChanged();
                 }
             }
         }
-        [Required(ErrorMessage = "La date de fin est requise")]
         public DateOnly DateFin
         {
             get => _demande.DateFin;
@@ -178,9 +186,12 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
-        public IEnumerable GetErrors(string propertyName)
+        public bool ValiderTout()
         {
-            return base.GetErrors(propertyName);
+            Validate(Titre, nameof(Titre));
+            Validate(Description, nameof(Description));
+            Validate(NumeroEtudiant, nameof(NumeroEtudiant));
+            return EstValide;
         }
 
     }

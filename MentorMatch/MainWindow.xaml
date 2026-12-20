@@ -40,7 +40,7 @@
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
 
-            <NavigationViewItem Content="Mentors" Tag="MentorMatch.Views.AssignerMentorsPage">
+            <NavigationViewItem Content="Mentors" Tag="MentorMatch.Views.MentorsPage">
                 <NavigationViewItem.Icon>
                     <SymbolIcon Symbol="People" />
                 </NavigationViewItem.Icon>

@@ -33,7 +33,7 @@ namespace MentorMatch.Data.Data
 
         public void AjouterDemande(DemandeMentorat demande)
         {
-            // TODO: Compléter
+            _context.DemandesMentorat.Add(demande);
         }
 
         /// <summary>
@@ -42,8 +42,23 @@ namespace MentorMatch.Data.Data
         /// <param name="demande">La demande contenant les nouvelles valeurs (et l'identifiant de la demande à modifier)</param>
         public void ModifierDemande(DemandeMentorat demande)
         {
-            // TODO: Compléter
-            //  - Une demande assignée à un mentor ne peut pas être modifiée.
+            if (demande.EtudiantMentor != null)
+            {
+                return;
+            }
+            else
+            {
+                DemandeMentorat? demandeExistante = _context.DemandesMentorat.Find(demande.Id);
+                if (demandeExistante != null)
+                {
+                    demandeExistante.Titre = demande.Titre;
+                    demandeExistante.Description = demande.Description;
+                    demandeExistante.NumeroEtudiant = demande.NumeroEtudiant;
+                    demandeExistante.Domaine = demande.Domaine;
+                    demandeExistante.DateFin = demande.DateFin;
+                    _context.SaveChanges();
+                }
+            }
         }
 
         public void SupprimerDemande(int id)
@@ -67,10 +82,15 @@ namespace MentorMatch.Data.Data
                 _context.SaveChanges();
             }
         }
-
+        /// <summary>
+        /// Permet de retirer le mentor d'une demande. Si la demande n'existe pas, on ne fait rien.
+        /// </summary>
+        /// <param name="demandeId">C'est le id de la demande qu'il faut supprimer</param>
         public void RetirerMentor(int demandeId)
         {
-            // TODO: Compléter
+            _context.DemandesMentorat
+                .Where(d => d.Id == demandeId).FirstOrDefault()?.EtudiantMentorId = null;
+            _context.SaveChanges();
         }
 
         public int GetNombreDemandesEnCours()
